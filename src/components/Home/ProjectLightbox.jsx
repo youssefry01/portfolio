@@ -56,6 +56,13 @@ const ProjectLightbox = ({ selectedProject, setSelectedProject }) => {
           {selectedProject.description}
         </p>
 
+        {selectedProject.role && (
+          <div className="mt-5 border-l-2 border-accent pl-4">
+            <h3 className="text-sm font-semibold text-text">My role</h3>
+            <p className="text-sm text-text-muted leading-relaxed mt-1">{selectedProject.role}</p>
+          </div>
+        )}
+
         {selectedProject.tech?.length > 0 && (
           <ul className="flex flex-wrap gap-2 mt-5">
             {selectedProject.tech.map((tech) => (
@@ -89,7 +96,7 @@ const ProjectLightbox = ({ selectedProject, setSelectedProject }) => {
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 bg-accent text-(--color-accent-text) rounded-md h-11 px-5 text-sm font-medium hover:bg-accent-strong transition-colors ml-auto"
             >
-              Live Demo
+              {selectedProject.liveLabel ?? 'Live Demo'}
             </a>
           )}
         </div>

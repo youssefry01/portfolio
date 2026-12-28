@@ -1,9 +1,75 @@
+import najda from "../assets/projects/najda.png";
+import najdaDark from "../assets/projects/najdaDark.png";
+import najdaSceneLight from "../assets/projects/najdaSceneLight.svg";
+import najdaSceneDark from "../assets/projects/najdaSceneDark.svg";
+import gearage from "../assets/projects/gearage.png";
+import gearageDark from "../assets/projects/gearageDark.png";
 import printova from "../assets/projects/printova.png";
 import printovaDark from "../assets/projects/printovaDark.png";
 import ustore from "../assets/projects/ustore.png";
 import socialnest from "../assets/projects/socialnest.png";
 
 export const projects = [
+  {
+    id: 4,
+    featured: true,
+    badge: "Graduation Project",
+    title: "NAJDA",
+    tagline: "Network for Aid, Joint Dispatch and Assistance",
+    summary:
+      "An emergency dispatch platform that connects citizens, dispatchers, field crews, and hospitals around one live incident, from the first report to the hospital handoff.",
+    description:
+      `NAJDA is an emergency dispatch platform built for Egypt. A citizen reports an emergency from the web or a phone, AI suggests a priority, a dispatcher assigns a unit that is on shift, and everyone involved follows the response on a live map. For medical calls, the ambulance crew selects a hospital and sends the patient's vital signs ahead.
+
+      The backend is a Java Spring Boot API on PostgreSQL that enforces every permission for ten roles, with WebSocket updates and push notifications. It serves a Next.js web console for every role and a Flutter app for citizens and responders, alongside a FastAPI service for report triage.
+
+      The mobile app stores a report made without a connection and delivers it later without creating duplicates. Chat, incident descriptions, and clinical notes are encrypted at rest, and every read of a shared medical profile is logged. The platform works in English and Arabic, including right-to-left layouts.
+
+      NAJDA is an academic project. It is not a real emergency service and is not connected to one.`,
+    role:
+      "Team of nine. I was responsible for the backend and database, and once those were in place I also contributed to the web console, the mobile app, the branding, and the documentation.",
+    tech: [
+      "Spring Boot",
+      "PostgreSQL",
+      "Next.js",
+      "Flutter",
+      "FastAPI",
+      "Firebase",
+      "WebSocket",
+      "Docker",
+    ],
+    lightImage: najda,
+    darkImage: najdaDark,
+    scene: {
+      light: najdaSceneLight,
+      dark: najdaSceneDark,
+      alt: "Animated map of a NAJDA incident: a report is filed, triaged, and assigned, an ambulance reaches the scene, then drives the patient to hospital.",
+    },
+    github: "https://github.com/youssefry01/najda",
+    live: "https://www.najda.tech",
+    liveLabel: "Live Site",
+    app: "https://github.com/youssefry01/najda/releases/latest",
+  },
+  {
+    id: 5,
+    badge: "In Progress",
+    title: "Gearage",
+    tagline: "PC Hardware Store for the Egyptian Market",
+    summary:
+      "A bilingual e-commerce platform for PC parts and bundles. The storefront, checkout, orders, and returns are built; the admin dashboard is next.",
+    description:
+      `Gearage is a full e-commerce platform for PC hardware, built as a single Next.js application in English and Arabic and priced in EGP. It covers the catalog, search, product comparison, PC bundles with compatibility checks, cart, checkout, orders, returns, and invoices.
+
+      Stock moves inside database transactions with row locks, so two buyers can't purchase the same last item. A bundle has no stock number of its own: its availability is computed from its parts. Card payments go through Paymob, and only a signed webhook can mark an order as paid.
+
+      The code is a modular monolith in strict TypeScript, with business rules kept separate from the database and the interface. Unit, database, and end-to-end tests cover it, including accessibility checks in both languages and both themes.
+
+      The project is still in development. The admin dashboard comes next, followed by a public deployment.`,
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "Playwright"],
+    lightImage: gearage,
+    darkImage: gearageDark,
+    github: "https://github.com/youssefry01/gearage",
+  },
   {
     id: 1,
     title: "Printova",
