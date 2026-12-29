@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import logo from '@assets/logo1.png';
-import logo2 from '@assets/logo3.png';
+import logoDarkInk from '@assets/yr-logo-dark-ink.svg';
+import logoLightInk from '@assets/yr-logo-light-ink.svg';
 import Nav from './Nav';
 import { NAV_LINKS } from '@data/navLinks';
 import { HiMenu } from 'react-icons/hi';
@@ -53,7 +53,7 @@ const Header = () => {
             aria-label="Go to top of page"
             className="cursor-pointer shrink-0"
           >
-            <img className="w-10 h-10 lg:w-11 lg:h-11" src={isDark ? logo2 : logo} alt="Youssef Ramadan logo" />
+            <img className="h-11 lg:h-12 w-auto" width="1006" height="743" src={isDark ? logoLightInk : logoDarkInk} alt="Youssef Ramadan logo" />
           </button>
 
           <div className="ml-6">

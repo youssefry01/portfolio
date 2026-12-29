@@ -2,8 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { MdMail } from 'react-icons/md';
-import logo from "@assets/logo1.png";
-import logo2 from "@assets/logo3.png";
+import logoDarkInk from "@assets/yr-logo-dark-ink.svg";
+import logoLightInk from "@assets/yr-logo-light-ink.svg";
 import useTheme from '@/hooks/useTheme';
 
 const Footer = () => {
@@ -17,7 +17,7 @@ const Footer = () => {
     <footer className="w-full bg-(--color-bg) border-t border-border px-6 py-8">
       <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2 font-bold text-text">
-          <img className="size-8" src={isDark ? logo2 : logo} alt="" aria-hidden="true" />
+          <img className="h-9 w-auto" width="1006" height="743" src={isDark ? logoLightInk : logoDarkInk} alt="" aria-hidden="true" />
           Youssef Ramadan
         </Link>
 
