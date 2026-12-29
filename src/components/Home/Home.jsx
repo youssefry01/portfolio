@@ -22,7 +22,7 @@ const Home = () => {
         <div className="flex flex-col items-center gap-9 shrink-0">
           <div className="rise">
             <img
-              className="size-55 lg:size-76 rounded-full object-cover ring-1 ring-border ring-offset-6 ring-offset-bg transition-all duration-500 ease-out hover:ring-2 hover:ring-link hover:scale-[1.02]"
+              className="size-55 lg:size-76 rounded-full object-cover ring-1 ring-border ring-offset-6 ring-offset-bg transition-all duration-500 ease-out hover:ring-2 hover:ring-text hover:scale-[1.02]"
               src="https://github.com/youssefry01.png"
               width="460"
               height="460"
