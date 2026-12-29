@@ -12,7 +12,7 @@ const Certificates = () => {
         {certificates.map(({ name, issuer, url }) => {
           const content = (
             <>
-              <HiBadgeCheck className="size-4 text-accent" />
+              <HiBadgeCheck className="size-4 text-link" />
               <span className="text-text">{issuer}</span>
               <span className="text-text-muted">· {name}</span>
             </>
@@ -28,7 +28,7 @@ const Certificates = () => {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${badgeStyle} hover:border-accent`}
+                className={`${badgeStyle} hover:border-link`}
               >
                 {content}
               </a>
