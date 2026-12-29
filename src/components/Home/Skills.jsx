@@ -20,14 +20,15 @@ const Skills = () => (
             <dt className="font-semibold text-text">{group}</dt>
             <dd>
               <ul className="flex flex-wrap gap-2.5">
-                {items.map(({ name, icon }) => {
+                {items.map(({ name, icon, color, darkColor = color }) => {
                   const Icon = icon;
                   return (
                     <li
                       key={name}
-                      className="group inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-bg-subtle border border-border text-sm font-medium text-text-muted transition-colors duration-200 hover:border-link hover:text-text"
+                      className="group inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-bg-subtle border border-border text-sm font-medium text-text-muted transition-colors duration-200 hover:border-(--brand) dark:hover:border-(--brand-dark) hover:text-text"
+                      style={{ '--brand': color, '--brand-dark': darkColor }}
                     >
-                      <Icon className="size-4 transition-colors duration-200 group-hover:text-link" aria-hidden="true" />
+                      <Icon className="size-4 transition-colors duration-200 group-hover:text-(--brand) dark:group-hover:text-(--brand-dark)" aria-hidden="true" />
                       {name}
                     </li>
                   );
