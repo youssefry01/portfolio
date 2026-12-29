@@ -69,3 +69,150 @@ body {
   outline-offset: 2px;
   border-radius: 2px;
 }
+
+/* ---------- Motion ---------- */
+
+/* Scroll reveal: see components/General/Reveal.jsx */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal[data-visible] {
+  opacity: 1;
+  transform: none;
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero entrance on page load */
+.rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0ms) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* Project details dialog */
+.fade-in {
+  animation: fade-in 0.2s ease-out both;
+}
+
+.panel-in {
+  animation: panel-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+}
+
+/* Signature drawing */
+.signature-ink {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.002;
+}
+
+[data-visible] .signature-ink {
+  animation: draw-ink 1s forwards;
+}
+
+@keyframes draw-ink {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Scroll-linked lines. Browsers without scroll timelines simply do not show them. */
+.scroll-progress,
+.timeline-progress {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      display: block;
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .timeline-progress {
+      display: block;
+      transform-origin: top;
+      animation: grow-y linear both;
+      animation-timeline: view();
+      animation-range: cover 25% cover 75%;
+    }
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Theme switch: the new theme spreads out from the toggle button */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}
+
+.theme-switching::view-transition-old(root),
+.theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-switching::view-transition-new(root) {
+  animation: theme-spread 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes theme-spread {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+  to {
+    clip-path: circle(var(--theme-r) at var(--theme-x) var(--theme-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none;
+  }
+
+  .signature-ink,
+  [data-visible] .signature-ink {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

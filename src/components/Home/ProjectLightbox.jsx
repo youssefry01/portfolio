@@ -20,20 +20,21 @@ const ProjectLightbox = ({ selectedProject, setSelectedProject }) => {
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 overflow-auto"
+      className="fade-in fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 overflow-auto"
       onClick={() => setSelectedProject(null)}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={selectedProject.title}
-        className="bg-(--color-surface) border border-border rounded-xl w-full max-w-lg max-h-[85vh] overflow-y-auto flex flex-col p-6 relative"
+        className="panel-in bg-(--color-surface) border border-border rounded-xl w-full max-w-lg max-h-[85vh] overflow-y-auto flex flex-col p-6 relative"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           className="absolute top-4 right-4 text-text-muted hover:text-text cursor-pointer"
           onClick={() => setSelectedProject(null)}
           aria-label="Close"
+          autoFocus
         >
           <HiX className="size-5" />
         </button>

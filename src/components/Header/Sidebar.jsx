@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { HiX } from 'react-icons/hi';
 import { NAV_LINKS } from '../../data/navLinks';
 import ThemeToggle from '../General/ThemeToggle';
+import { scrollToSection } from '../../utils/scroll';
 
 const Sidebar = ({ isSidebarVisible, setIsSidebarVisible, activeId }) => {
   const navigate = useNavigate();
@@ -31,26 +32,24 @@ const Sidebar = ({ isSidebarVisible, setIsSidebarVisible, activeId }) => {
       navigate(`/#${id}`);
       return;
     }
-    if (id === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 10);
-    }
+    // Wait until the page can scroll again after the menu closes.
+    setTimeout(() => scrollToSection(id), 10);
   };
-
-  if (!isSidebarVisible) return null;
 
   return (
     <>
       <div
-        className="fixed inset-0 bg-black/40 z-40 lg:hidden"
+        className={`fixed inset-0 bg-black/40 z-40 lg:hidden transition-opacity duration-300 ${
+          isSidebarVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
         onClick={() => setIsSidebarVisible(false)}
         aria-hidden="true"
       />
       <div
-        className="fixed top-0 right-0 z-50 h-screen w-72 max-w-[80vw] p-6 overflow-y-auto bg-(--color-surface) border-l border-border shadow-xl lg:hidden"
+        className={`fixed top-0 right-0 z-50 h-dvh w-72 max-w-[80vw] p-6 overflow-y-auto bg-(--color-surface) border-l border-border shadow-xl lg:hidden transition-[translate,visibility] duration-300 ease-out ${
+          isSidebarVisible ? 'translate-x-0 visible' : 'translate-x-full invisible'
+        }`}
+        inert={!isSidebarVisible}
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation"
