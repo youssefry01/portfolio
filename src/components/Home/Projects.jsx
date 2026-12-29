@@ -8,9 +8,6 @@ import SectionGlow from '../General/SectionGlow';
 const linkStyle =
   'inline-flex items-center gap-1.5 text-sm font-medium text-text-muted hover:text-text transition-colors';
 
-const liveLinkStyle =
-  'inline-flex items-center gap-1.5 text-sm font-medium text-link hover:text-link-strong dark:text-text-muted dark:hover:text-text transition-colors';
-
 const ProjectBadge = ({ children }) => (
   <span className="text-xs font-semibold px-2.5 py-1 rounded-full border border-link/40 bg-link/10 text-link whitespace-nowrap">
     {children}
@@ -52,7 +49,7 @@ const ProjectLinks = ({ project, onDetails }) => (
     </a>
 
     {project.live && (
-      <a href={project.live} target="_blank" rel="noopener noreferrer" className={liveLinkStyle}>
+      <a href={project.live} target="_blank" rel="noopener noreferrer" className={linkStyle}>
         <FaArrowUpRightFromSquare className="size-3.5" />
         {project.liveLabel ?? 'Live Demo'}
       </a>
