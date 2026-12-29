@@ -40,7 +40,7 @@ const Footer = () => {
           >
             <FaLinkedin className="size-4" />
           </a>
-          <a href="mailto:youssefry01@gmail.com" aria-label="Send an email" className={iconStyle}>
+          <a href="mailto:yousseframadan@proton.me" aria-label="Send an email" className={iconStyle}>
             <MdMail className="size-4" />
           </a>
         </div>
