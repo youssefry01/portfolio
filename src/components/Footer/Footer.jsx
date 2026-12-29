@@ -10,7 +10,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
   const { isDark } = useTheme();
 
-  const iconStyle = 'flex items-center justify-center size-9 rounded-full border border-border text-(--color-text-muted) hover:text-text hover:border-(--color-accent) transition-colors';
+  const iconStyle = 'flex items-center justify-center size-9 rounded-full border border-border text-(--color-text-muted) hover:text-text hover:border-text transition-colors';
 
 
   return (

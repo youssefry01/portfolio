@@ -47,7 +47,7 @@ const Home = () => {
             <button
               type="button"
               onClick={() => scrollToSection('contact')}
-              className="inline-flex items-center px-6 py-3 rounded-full border border-border text-text font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-link hover:text-link cursor-pointer"
+              className="inline-flex items-center px-6 py-3 rounded-full border border-border text-text font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-text hover:shadow-[0_0_20px_-4px_var(--color-text)] cursor-pointer"
             >
               Contact me
             </button>
@@ -93,7 +93,7 @@ const Home = () => {
                 rel="noopener noreferrer"
                 aria-label={name}
                 title={name}
-                className="flex items-center justify-center size-10 sm:size-11 rounded-full border border-border text-text-muted transition-all duration-300 hover:-translate-y-1 hover:border-link hover:text-link"
+                className="flex items-center justify-center size-10 sm:size-11 rounded-full border border-border text-text-muted transition-all duration-300 hover:-translate-y-1 hover:border-text hover:text-text"
               >
                 <Icon className="size-5" />
               </a>
