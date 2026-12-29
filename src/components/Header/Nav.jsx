@@ -27,9 +27,9 @@ const Nav = ({ activeId }) => {
                 href={`#${id}`}
                 onClick={(e) => handleClick(e, id)}
                 aria-current={isActive ? 'true' : undefined}
-                className={`relative block px-3 py-2 rounded-md font-medium tracking-wide transition-colors after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-link after:origin-left after:transition-transform after:duration-300 ${
+                className={`relative block px-3 py-2 rounded-md font-medium tracking-wide transition-colors after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-text after:origin-left after:transition-transform after:duration-300 ${
                   isActive
-                    ? 'text-(--color-accent) after:scale-x-100'
+                    ? 'text-(--color-text) after:scale-x-100'
                     : 'text-(--color-text-muted) hover:text-(--color-text) after:scale-x-0'
                 }`}
               >

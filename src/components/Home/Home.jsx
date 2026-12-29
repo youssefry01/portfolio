@@ -59,7 +59,7 @@ const Home = () => {
           <h1 className="rise text-4xl sm:text-5xl lg:text-7xl font-bold text-text tracking-tighter" style={rise(80)}>
             Youssef Ramadan
           </h1>
-          <p className="rise text-accent text-xl lg:text-2xl font-bold tracking-wide mt-3" style={rise(160)}>
+          <p className="rise text-text text-xl lg:text-2xl font-bold tracking-wide mt-3" style={rise(160)}>
             Computer Engineering Student <span className="font-normal">based in</span> Egypt
           </p>
 

@@ -21,7 +21,7 @@ const Experience = () => {
                 {exp.date}
               </p>
               <h3 className="text-xl font-bold text-text">{exp.title}</h3>
-              <p className="text-sm font-medium text-accent mb-3">{exp.company}</p>
+              <p className="text-sm font-medium text-text mb-3">{exp.company}</p>
               <p className="text-text-muted leading-relaxed max-w-2xl">
                 {exp.description}
               </p>

@@ -78,7 +78,7 @@ const Sidebar = ({ isSidebarVisible, setIsSidebarVisible, activeId }) => {
                     aria-current={isActive ? 'true' : undefined}
                     className={`block px-3 py-3 rounded-md transition-colors ${
                       isActive
-                        ? 'text-accent bg-bg-subtle'
+                        ? 'text-text bg-bg-subtle'
                         : 'text-text-muted hover:text-text hover:bg-bg-subtle'
                     }`}
                   >

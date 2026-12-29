@@ -75,7 +75,7 @@ const Header = () => {
           </div>
         </div>
 
-        <span className="scroll-progress absolute inset-x-0 -bottom-px h-0.5 bg-link" aria-hidden="true" />
+        <span className="scroll-progress absolute inset-x-0 -bottom-px h-0.5 bg-text" aria-hidden="true" />
       </header>
 
       <Sidebar
