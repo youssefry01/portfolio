@@ -94,7 +94,7 @@ const ProjectLightbox = ({ selectedProject, setSelectedProject }) => {
               href={selectedProject.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 bg-accent text-(--color-accent-text) rounded-md h-11 px-5 text-sm font-medium hover:bg-accent-strong transition-colors ml-auto"
+              className="flex items-center justify-center gap-2 bg-link text-(--color-link-text) rounded-md h-11 px-5 text-sm font-medium hover:bg-link-strong transition-colors ml-auto"
             >
               {selectedProject.liveLabel ?? 'Live Demo'}
             </a>

@@ -8,7 +8,7 @@ const SectionGlow = ({ size = 250, className = '' }) => {
     >
       <div
         style={{ width: size, height: size }}
-        className={`rounded-full bg-accent/15 dark:bg-accent/10 blur-[120px] ${className}`}
+        className={`rounded-full dark:bg-accent/10 blur-[120px] ${className}`}
       />
     </div>
   );

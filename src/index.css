@@ -16,9 +16,13 @@
   --color-border: #e5e7eb;
   --color-text: #101318;
   --color-text-muted: #5b6472;
-  --color-accent: #0d7d78;
-  --color-accent-strong: #0a5f5b;
+  --color-accent: #101318;
+  --color-accent-strong: #000000;
   --color-accent-text: #ffffff;
+  /* Badges, links and timeline dots: blue in light mode, accent in dark mode */
+  --color-link: #1d4ed8;
+  --color-link-strong: #1e40af;
+  --color-link-text: #ffffff;
 }
 
 .dark {
@@ -31,6 +35,9 @@
   --color-accent: #2dd4c4;
   --color-accent-strong: #5eead4;
   --color-accent-text: #06201d;
+  --color-link: #2dd4c4;
+  --color-link-strong: #5eead4;
+  --color-link-text: #06201d;
 }
 
 html {

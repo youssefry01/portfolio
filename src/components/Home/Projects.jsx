@@ -8,8 +8,11 @@ import SectionGlow from '../General/SectionGlow';
 const linkStyle =
   'inline-flex items-center gap-1.5 text-sm font-medium text-text-muted hover:text-text transition-colors';
 
+const liveLinkStyle =
+  'inline-flex items-center gap-1.5 text-sm font-medium text-link hover:text-link-strong dark:text-text-muted dark:hover:text-text transition-colors';
+
 const ProjectBadge = ({ children }) => (
-  <span className="text-xs font-semibold px-2.5 py-1 rounded-full border border-accent/40 bg-accent/10 text-accent whitespace-nowrap">
+  <span className="text-xs font-semibold px-2.5 py-1 rounded-full border border-link/40 bg-link/10 text-link whitespace-nowrap">
     {children}
   </span>
 );
@@ -49,7 +52,7 @@ const ProjectLinks = ({ project, onDetails }) => (
     </a>
 
     {project.live && (
-      <a href={project.live} target="_blank" rel="noopener noreferrer" className={linkStyle}>
+      <a href={project.live} target="_blank" rel="noopener noreferrer" className={liveLinkStyle}>
         <FaArrowUpRightFromSquare className="size-3.5" />
         {project.liveLabel ?? 'Live Demo'}
       </a>
@@ -66,7 +69,7 @@ const ProjectLinks = ({ project, onDetails }) => (
       type="button"
       onClick={onDetails}
       aria-label={`${project.title} details`}
-      className="ml-auto text-sm font-medium text-accent hover:text-accent-strong transition-colors cursor-pointer"
+      className="ml-auto text-sm font-medium text-link hover:text-link-strong transition-colors cursor-pointer"
     >
       Details
     </button>

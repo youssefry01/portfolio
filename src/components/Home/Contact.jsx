@@ -21,14 +21,14 @@ const Contact = () => {
           <div className="flex flex-col gap-4">
             <a
               href="mailto:yousseframadan@proton.me"
-              className="flex items-center gap-3 text-text font-medium hover:text-accent transition-colors"
+              className="flex items-center gap-3 text-text font-medium hover:text-link transition-colors"
             >
               <MdMail className="size-5 text-text-muted" />
               yousseframadan@proton.me
             </a>
             {/* <a
               href="tel:+201234567890"
-              className="flex items-center gap-3 text-text font-medium hover:text-accent transition-colors"
+              className="flex items-center gap-3 text-text font-medium hover:text-link transition-colors"
             >
               <FaPhone className="size-4 text-text-muted" />
               +20 123 456 7890

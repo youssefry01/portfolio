@@ -15,7 +15,7 @@ const Experience = () => {
         <ol className="relative border-l border-border pl-8 space-y-12">
           {experience.map((exp, index) => (
             <li key={index} className="relative">
-              <span className="absolute -left-9.25 top-1.5 size-2.5 rounded-full bg-accent" />
+              <span className="absolute -left-9.25 top-1.5 size-2.5 rounded-full bg-link" />
 
               <p className="text-xs font-semibold tracking-wide text-text-muted uppercase mb-1">
                 {exp.date}
@@ -47,7 +47,7 @@ const Experience = () => {
                       href={cert.file}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-medium text-accent hover:text-accent-strong underline underline-offset-2 transition-colors"
+                      className="text-xs font-medium text-link hover:text-link-strong underline underline-offset-2 transition-colors"
                     >
                       {cert.name} ↗
                     </a>
