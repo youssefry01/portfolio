@@ -14,7 +14,7 @@ const Footer = () => {
 
 
   return (
-    <footer className="w-full bg-(--color-bg) border-t border-border px-6 py-8">
+    <footer className="w-full bg-bg-subtle border-t border-border px-6 py-8">
       <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2 font-bold text-text">
           <img className="h-9 w-auto" width="1006" height="743" src={isDark ? logoLightInk : logoDarkInk} alt="" aria-hidden="true" />

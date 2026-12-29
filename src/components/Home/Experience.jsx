@@ -1,20 +1,20 @@
 import React from 'react';
 import { experience } from '@data/experience';
 import SectionGlow from '../General/SectionGlow';
+import SectionHeading from '../General/SectionHeading';
+import Reveal from '../General/Reveal';
 
 const Experience = () => {
   return (
-    <section id="experience" className="relative overflow-hidden w-full bg-(--color-bg) px-6 py-20 lg:py-28">
+    <section id="experience" className="relative overflow-clip w-full bg-bg-subtle px-6 py-20 lg:py-28">
       <SectionGlow />
-      <div className="max-w-4xl z-10 mx-auto">
-        <p className="text-sm font-semibold tracking-[0.2em] text-accent uppercase mb-3">
-          Experience
-        </p>
-        <h2 className="text-3xl font-bold text-text mb-12">My Experience</h2>
+      <div className="relative max-w-4xl mx-auto">
+        <SectionHeading label="Experience" title="My Experience" />
 
         <ol className="relative border-l border-border pl-8 space-y-12">
+          <li className="timeline-progress absolute -left-px inset-y-0 w-px m-0 bg-link" aria-hidden="true" />
           {experience.map((exp, index) => (
-            <li key={index} className="relative">
+            <Reveal as="li" key={index} className="relative">
               <span className="absolute -left-9.25 top-1.5 size-2.5 rounded-full bg-link" />
 
               <p className="text-xs font-semibold tracking-wide text-text-muted uppercase mb-1">
@@ -31,7 +31,7 @@ const Experience = () => {
                   {exp.tech.map((tech) => (
                     <li
                       key={tech}
-                      className="text-xs font-mono px-2.5 py-1 rounded-md bg-bg-subtle border border-border text-text-muted transition-colors duration-200 hover:border-accent hover:text-text"
+                      className="text-xs font-mono px-2.5 py-1 rounded-md bg-(--color-surface) border border-border text-text-muted transition-colors duration-200 hover:border-accent hover:text-text"
                     >
                       {tech}
                     </li>
@@ -55,8 +55,7 @@ const Experience = () => {
                 </div>
               )}
 
-              
-            </li>
+            </Reveal>
           ))}
         </ol>
 

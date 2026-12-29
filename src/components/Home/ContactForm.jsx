@@ -33,10 +33,10 @@ const ContactForm = () => {
   };
 
   const inputStyle =
-    'block w-full px-4 py-2.5 mt-1.5 bg-(--color-surface) text-text placeholder-(--color-text-muted) border border-(--color-border) rounded-md focus:border-(--color-accent) focus:outline-none';
+    'block w-full px-4 py-2.5 mt-1.5 bg-(--color-surface) text-text placeholder-(--color-text-muted) border border-(--color-border) rounded-lg transition-[border-color,box-shadow] duration-200 focus:border-link focus:ring-3 focus:ring-link/15 focus:outline-none';
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div>
         <label htmlFor="name" className="text-sm font-medium text-text">
           Full name
@@ -87,16 +87,12 @@ const ContactForm = () => {
         />
       </div>
 
-      <button 
+      <button
         type="submit"
         disabled={loading}
-        className="group/button relative inline-flex cursor-pointer items-center justify-center overflow-hidden rounded-md bg-black dark:bg-white backdrop-blur-lg px-6 py-2 text-base font-semibold text-white dark:text-black transition-all duration-300 ease-in-out hover:scale-102 hover:shadow-xl hover:shadow-gray-600/50 border border-white/20"
-              
+        className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-text bg-text text-bg text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-60 disabled:pointer-events-none cursor-pointer"
       >
-        <span className="text-sm">{loading ? 'Sending…' : 'Send message'}</span>
-        <div className="absolute inset-0 flex h-full w-full justify-center [transform:skew(-13deg)_translateX(-100%)] group-hover/button:duration-1000 group-hover/button:[transform:skew(-13deg)_translateX(100%)]">
-          <div className="relative h-full w-10 bg-white/20 dark:bg-gray-600/20" />
-        </div>
+        {loading ? 'Sending…' : 'Send message'}
       </button>
 
       <p aria-live="polite" className={`text-sm font-medium ${status ? '' : 'sr-only'} ${

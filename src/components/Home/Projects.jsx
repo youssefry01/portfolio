@@ -4,6 +4,11 @@ import ProjectLightbox from './ProjectLightbox';
 import { projects } from '@data/projects';
 import useTheme from '@hooks/useTheme';
 import SectionGlow from '../General/SectionGlow';
+import SectionHeading from '../General/SectionHeading';
+import Reveal from '../General/Reveal';
+
+const cardStyle =
+  'rounded-xl border border-border bg-(--color-surface) transition-all duration-300 hover:-translate-y-1 hover:border-link/50 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-black/40';
 
 const linkStyle =
   'inline-flex items-center gap-1.5 text-sm font-medium text-text-muted hover:text-text transition-colors';
@@ -74,7 +79,7 @@ const ProjectLinks = ({ project, onDetails }) => (
 );
 
 const FeaturedProject = ({ project, isDark, onDetails }) => (
-  <article className="grid gap-8 lg:grid-cols-2 lg:items-center rounded-lg border border-border bg-(--color-surface) p-6 lg:p-8 transition-shadow hover:shadow-md sm:col-span-2">
+  <article className={`grid gap-8 lg:grid-cols-2 lg:items-center p-6 lg:p-8 ${cardStyle}`}>
     <div className="flex flex-col lg:order-1">
       <div className="mb-4">
         <ProjectBadge>{project.badge}</ProjectBadge>
@@ -100,7 +105,7 @@ const FeaturedProject = ({ project, isDark, onDetails }) => (
 );
 
 const ProjectCard = ({ project, isDark, onDetails }) => (
-  <article className="flex flex-col rounded-lg border border-border bg-(--color-surface) p-6 transition-shadow hover:shadow-md">
+  <article className={`flex flex-col h-full p-6 ${cardStyle}`}>
     <div className="flex items-start justify-between gap-3">
       <ProjectHeading project={project} isDark={isDark} />
       {project.badge && <ProjectBadge>{project.badge}</ProjectBadge>}
@@ -116,35 +121,38 @@ const Projects = () => {
   const { isDark } = useTheme();
 
   return (
-    <section id="projects" className="relative overflow-hidden w-full bg-bg-subtle px-6 py-20 lg:py-28">
+    <section id="projects" className="relative overflow-clip w-full bg-bg-subtle px-6 py-20 lg:py-28">
       <SectionGlow />
-      <div className="max-w-4xl z-10 mx-auto">
-        <p className="text-sm font-semibold tracking-[0.2em] text-accent uppercase mb-3">
-          Projects
-        </p>
-        <h2 className="text-3xl font-bold text-text mb-12">My Work</h2>
+      <div className="relative max-w-4xl mx-auto">
+        <SectionHeading label="Projects" title="My Work" />
 
         <div className="grid gap-6 sm:grid-cols-2">
-          {projects.map((project) => {
+          {projects.map((project, index) => {
             const Card = project.featured ? FeaturedProject : ProjectCard;
             return (
-              <Card
+              <Reveal
                 key={project.id}
-                project={project}
-                isDark={isDark}
-                onDetails={() => setSelectedProject(project)}
-              />
+                delay={project.featured ? 0 : ((index + 1) % 2) * 90}
+                className={project.featured ? 'sm:col-span-2' : ''}
+              >
+                <Card
+                  project={project}
+                  isDark={isDark}
+                  onDetails={() => setSelectedProject(project)}
+                />
+              </Reveal>
             );
           })}
         </div>
 
-        {selectedProject && (
-          <ProjectLightbox
-            selectedProject={selectedProject}
-            setSelectedProject={setSelectedProject}
-          />
-        )}
       </div>
+
+      {selectedProject && (
+        <ProjectLightbox
+          selectedProject={selectedProject}
+          setSelectedProject={setSelectedProject}
+        />
+      )}
     </section>
   );
 };
