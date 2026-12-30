@@ -55,15 +55,17 @@ export const projects = [
     title: "Gearage",
     tagline: "PC Hardware Store for the Egyptian Market",
     summary:
-      "A bilingual e-commerce platform for PC parts and bundles, with a compatibility-checking PC builder, card payments, and a complete back office.",
+      "A bilingual e-commerce platform for PC parts, bundles, and gift cards, with a compatibility-checking PC builder, card payments, and a complete back office.",
     description:
       `Gearage is a full e-commerce platform for PC hardware, built as a single Next.js application in English and Arabic and priced in EGP. It covers the catalog, search, product comparison, a PC builder with compatibility checks, cart, checkout, orders, returns, and invoices.
 
       Stock moves inside database transactions with row locks, so two buyers can't purchase the same last item. A bundle has no stock number of its own: its availability is computed from its parts. Card payments go through Paymob, and only a signed webhook can mark an order as paid. Refunds made at Paymob record themselves on the order.
 
-      Staff run the store from a role-based back office with two-step sign-in and an activity log. It handles orders, returns, stock, products, promo codes, reviews, and versioned legal texts.
+      Gift cards are sold by region and amount. Their codes are encrypted, handed to the order in the same transaction that records its payment, and shown only to the buyer. A code that does not work is reported from the order and answered with a new code or a refund.
 
-      The code is a modular monolith in strict TypeScript, with business rules kept separate from the database and the interface. More than 3,700 unit, database, and end-to-end tests cover it, including accessibility checks in both languages and both themes.
+      Staff run the store from a role-based back office with two-step sign-in and an activity log. It handles orders, returns, stock, products, gift card codes, payment methods, promo codes, reviews, customer questions, and versioned legal texts.
+
+      The code is a modular monolith in strict TypeScript, with business rules kept separate from the database and the interface. More than 3,900 unit, database, and end-to-end tests cover it, including accessibility checks in both languages and both themes.
 
       The live site is a demo: payments run in test mode and orders are not shipped.`,
     tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "Playwright"],
