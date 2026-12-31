@@ -63,7 +63,7 @@ export const projects = [
 
       Gift cards are sold by region and amount. Their codes are encrypted, handed to the order in the same transaction that records its payment, and shown only to the buyer. A code that does not work is reported from the order and answered with a new code or a refund.
 
-      Staff run the store from a role-based back office with two-step sign-in and an activity log. It handles orders, returns, stock, products, gift card codes, payment methods, promo codes, reviews, customer questions, and versioned legal texts.
+      Staff run the store from a role-based back office with two-step sign-in and an activity log. It handles orders, returns, stock, products, gift card codes, payment methods, promo codes, reviews, common questions, and versioned legal texts.
 
       The code is a modular monolith in strict TypeScript, with business rules kept separate from the database and the interface. More than 3,900 unit, database, and end-to-end tests cover it, including accessibility checks in both languages and both themes.
 
